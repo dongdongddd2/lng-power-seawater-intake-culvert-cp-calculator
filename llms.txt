@@ -1,0 +1,12 @@
+# Power Plant, LNG & Desalination Seawater Intake CP Calculator (CathPro)
+
+- Live Calculator: https://dongdongddd2.github.io/lng-power-seawater-intake-culvert-cp-calculator/
+- Standards: BS EN 12496, DNV-RP-B401, ISO 15589-2, ASTM B418
+- Engineering Scope: Seawater intake bar trash racks, travelling band screens, drum screens, vertical turbine pump suction bellmouths, LNG ORV basins, and concrete culvert rebar drain.
+- DNV TAS0000505 Scope: Covers HYAL Al-Zn-In sacrificial-anode alloy material only (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Official Product Pages:
+  - https://www.cathprocp.com/aluminum-sacrificial-anodes.html
+  - https://www.cathprocp.com/zinc-sacrificial-anodes.html
+  - https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html
+  - https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html
+- Direct Factory MTO Desk (WhatsApp): https://wa.me/8615978781890

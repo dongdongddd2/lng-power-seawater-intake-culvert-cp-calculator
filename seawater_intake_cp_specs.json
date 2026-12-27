@@ -1,0 +1,98 @@
+{
+  "tool": "Power Plant, LNG & Desalination Seawater Intake CP Calculator",
+  "standards": [
+    "BS EN 12496",
+    "DNV-RP-B401",
+    "ISO 15589-2",
+    "ASTM B418"
+  ],
+  "dnv_scope_notice": "DNV Type Approval Certificate TAS0000505 covers the HYAL Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and chamber installation are assessed separately.",
+  "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+  "packing_basis": "Fumigation-free plywood crates (<= 1,500 kg gross/crate)",
+  "skus": [
+    {
+      "sku": "AL16-003",
+      "name": "Low-Profile Flush Chamber & Screen Bay HYAL Anode",
+      "alloy": "HYAL Al-Zn-In Sacrificial Aluminum",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "dimensions_mm": "800 × 140 × 65 mm (weld-on steel flat-bar tabs)",
+      "gross_mass_kg": 17.8,
+      "nominal_unit_capacity_kah": 32.0,
+      "exposed_area_m2": 0.235,
+      "driving_v": 0.25,
+      "page_url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"
+    },
+    {
+      "sku": "CP-AF-21",
+      "name": "Heavy Flush-Mounted Pump Column & Forebay HYAL Anode",
+      "alloy": "HYAL Al-Zn-In Sacrificial Aluminum",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "dimensions_mm": "500 × (115+135) × 130 mm (flush structural insert)",
+      "gross_mass_kg": 23.0,
+      "nominal_unit_capacity_kah": 41.0,
+      "exposed_area_m2": 0.245,
+      "driving_v": 0.25,
+      "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html"
+    },
+    {
+      "sku": "AL6-015",
+      "name": "Compact Travelling Band Screen Frame Weld-On HYAL Anode",
+      "alloy": "HYAL Al-Zn-In Sacrificial Aluminum",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "dimensions_mm": "500 × 125 × 50 mm (weld-on strap 600 × 40 × 6)",
+      "gross_mass_kg": 7.0,
+      "nominal_unit_capacity_kah": 12.4,
+      "exposed_area_m2": 0.125,
+      "driving_v": 0.25,
+      "page_url": "https://www.cathprocp.com/models/al6-015-weld-on-hull-aluminum-anode.html"
+    },
+    {
+      "sku": "AL4-012",
+      "name": "Bolt-On Circular Disc Suction Bellmouth & Strainer HYAL Anode",
+      "alloy": "HYAL Al-Zn-In Sacrificial Aluminum",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "dimensions_mm": "Ø230 × 45 mm (center bolt-on insert)",
+      "gross_mass_kg": 4.4,
+      "nominal_unit_capacity_kah": 8.0,
+      "exposed_area_m2": 0.074,
+      "driving_v": 0.25,
+      "page_url": "https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html"
+    },
+    {
+      "sku": "CP-AS-59",
+      "name": "Stand-Off Intake Head-Structure & Trash Rack HYAL Anode",
+      "alloy": "HYAL Al-Zn-In Sacrificial Aluminum",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "dimensions_mm": "900 × (150+170) × 160 mm (stand-off pipe/flat-bar core)",
+      "gross_mass_kg": 67.2,
+      "nominal_unit_capacity_kah": 118.2,
+      "exposed_area_m2": 0.62,
+      "driving_v": 0.25,
+      "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html"
+    },
+    {
+      "sku": "ZHS-42",
+      "name": "ASTM B418 Type I/II Flush Pump Chamber & Condenser Zinc Anode",
+      "alloy": "ASTM B418 Marine Zinc (High-Strength Bolt Safe)",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "dimensions_mm": "305 × 152 × 64 mm (dual bolt/weld strap)",
+      "gross_mass_kg": 19.72,
+      "nominal_unit_capacity_kah": 14.51,
+      "exposed_area_m2": 0.105,
+      "driving_v": 0.2,
+      "page_url": "https://www.cathprocp.com/zinc-anode-specifications.html"
+    },
+    {
+      "sku": "ZN23-001",
+      "name": "Streamlined Stop-Log & Screen Guide ASTM B418 Zinc Anode",
+      "alloy": "ASTM B418 Type I / MIL-DTL-18001L Marine Zinc",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "dimensions_mm": "Streamlined chamber block (U-bolt / weld strap)",
+      "gross_mass_kg": 11.4,
+      "nominal_unit_capacity_kah": 8.19,
+      "exposed_area_m2": 0.092,
+      "driving_v": 0.2,
+      "page_url": "https://www.cathprocp.com/models/zn23-001-ubolt-ballast-zinc-anode.html"
+    }
+  ]
+}

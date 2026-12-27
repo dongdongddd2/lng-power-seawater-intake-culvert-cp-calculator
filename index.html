@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Power Plant, LNG &amp; Desalination Seawater Intake Screen, Pump Chamber &amp; Culvert CP Calculator | CathPro</title>
+  <meta name="description" content="Engineering cathodic protection calculator for coastal power plant cooling water forebays, SWRO desalination drum/band screens, vertical turbine pump suction bellmouths, and LNG ORV seawater basins (BS EN 12496 &amp; DNV-RP-B401). Accounts for flow velocity, NaOCl chlorination, noble alloy coupling, and concrete rebar drain.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/lng-power-seawater-intake-culvert-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Seawater Intake Screen, Pump Chamber & Cooling Culvert CP Calculator",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": {
+      "@type": "Organization",
+      "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+      "url": "https://www.cathprocp.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --navy: #0b1d33;
+      --navy-2: #132c4c;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input:not([type="checkbox"], [type="radio"]), .btn) {
+      min-block-size: var(--target-size);
+      font-size: 1rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.5rem 1rem 1.75rem;
+      border-bottom: 3px solid var(--accent);
+    }
+    .wrap {
+      max-inline-size: 1280px;
+      margin-inline: auto;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 1rem;
+    }
+    .badge-row, .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #bae6fd;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.1); }
+    .nav-links a.wa-top {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #fff;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-size: clamp(1.4rem, 2.6vw, 2.05rem);
+      line-height: 1.25;
+      margin-block-end: 0.6rem;
+    }
+    .hero p {
+      color: #cbd5e1;
+      max-inline-size: 960px;
+      margin-block: 0 0.9rem;
+      font-size: 0.96rem;
+    }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-inline-start: 4px solid #38bdf8;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.25rem;
+    }
+    .preset-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-block-end: 0.6rem;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.6rem;
+    }
+    .preset-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .preset-btn strong { display: block; font-size: 0.9rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (min-width: 980px) {
+      .grid-main {
+        grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+      }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      margin-block-end: 0.85rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid #e2e8f0;
+    }
+    fieldset {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.8rem;
+      margin: 0 0 0.9rem;
+      min-inline-size: 0;
+    }
+    legend {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-2);
+      padding-inline: 0.35rem;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.7rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select {
+      inline-size: 100%;
+      padding: 0.48rem 0.6rem;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.8rem;
+      background: #f8fafc;
+    }
+    .kpi.gov {
+      background: var(--green-soft);
+      border-color: #86efac;
+      border-inline-start: 4px solid var(--green);
+    }
+    .kpi-lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      margin-block: 0.2rem;
+    }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .formula-strip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.84rem;
+      margin-block-end: 1rem;
+    }
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.1rem;
+    }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-wa:hover { background: #166534; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 160px; }
+    .svg-box {
+      background: #0b192c;
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-block-end: 1.1rem;
+    }
+    .svg-box svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.85rem;
+      --label-2: "Supply Role";
+      --label-3: "Dimensions";
+      --label-4: "Unit Gross (kg)";
+      --label-5: "Capacity (kAh)";
+      --label-6: "Datasheet";
+    }
+    caption {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border-block-end: 1px solid var(--line);
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--navy);
+      color: #fff;
+    }
+    th, td {
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      border-block-end: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: #fff;
+      font-weight: 700;
+    }
+    tbody tr.active-row th, tbody tr.active-row td {
+      background: #e0f2fe;
+    }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        margin: 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      tbody th {
+        position: static;
+        background: #f1f5f9;
+        border-radius: 8px 8px 0 0;
+      }
+      td::before {
+        font-weight: 700;
+        color: var(--muted);
+      }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+      td:nth-child(6)::before { content: var(--label-6) ": "; }
+    }
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+    }
+    .footer-links a { color: #0369a1; }
+    @media print {
+      .nav-links, .preset-box, .btn-row { display: none !important; }
+      body { background: #fff; }
+      .card { border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">BS EN 12496 · DNV-RP-B401 · ISO 15589-2</span>
+          <span class="chip">CCGT / Nuclear / SWRO / LNG ORV Intake</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro technical resources">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">HYAL Aluminum</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">ASTM B418 Zinc</a>
+          <a href="./seawater_intake_cp_specs.json">Open JSON</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20please%20quote%20seawater%20intake%20sacrificial%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Power Plant, LNG &amp; Desalination Seawater Intake Screen, Pump Chamber &amp; Cooling Culvert CP Calculator</h1>
+      <p>Dual-criterion galvanic cathodic protection solver for high-velocity seawater intake bays, bar trash racks, travelling band/drum screens, vertical turbine pump suction bellmouths, and concrete culvert tie-in drains. Evaluates turbulent oxygen mass-transfer velocity multipliers, NaOCl biofouling chlorination depolarization, and noble impeller/mesh bimetallic drain.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Material-Only Scope &amp; Gross-Weight Schedule:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) covers the <strong>HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; finished-anode geometry and intake chamber installation are engineered separately. All schedules report finished <strong>Unit Assembly Gross Weight (kg)</strong> and pack in fumigation-free plywood crates (&le; 1,500 kg gross/crate). Monitoring items (dry-shipped <code>Ag/AgCl</code> cells &amp; non-hazardous junction boxes, ATEX excluded, IECEx excluded) are supplied under <strong>Supplier (Documented Project Package)</strong> scope.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Seawater intake engineering presets">
+      <div class="preset-label">Load EPC Seawater Intake Benchmark Preset (1-Click):</div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="ccgt" aria-pressed="true">
+          <strong>1. Coastal CCGT Power Plant Cooling Forebay (4 Bays)</strong>
+          <span>Trash Rack + Travelling Band Screen · 1.6 m/s · Shock NaOCl · AL16-003</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="swro" aria-pressed="false">
+          <strong>2. SWRO Desalination Drum Screen &amp; Pump Bellmouth (6 Bays)</strong>
+          <span>35 °C Gulf/Tropical Seawater · 2.4 m/s Throat · Duplex Mesh Drain · CP-AF-21</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="lng" aria-pressed="false">
+          <strong>3. LNG Regasification Terminal ORV Seawater Basin (3 Bays)</strong>
+          <span>Continuous Chlorination · High-Strength Bolted Guides · ASTM B418 ZHS-42 Zinc</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="head" aria-pressed="false">
+          <strong>4. Offshore Seawater Intake Head-Structure &amp; Culvert Risers</strong>
+          <span>10-Yr Subsea Diverless Interval · Concrete Rebar Drain · Stand-Off CP-AS-59</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="calcForm" class="card" onsubmit="return false;">
+        <h2>1. Intake Chamber Geometry &amp; Flow Parameters</h2>
+
+        <fieldset>
+          <legend>A. Parallel Intake Bays &amp; Wetted Steel Areas (Per Bay)</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="numBays">Parallel Intake Bays (N)</label>
+              <input id="numBays" type="number" min="1" max="32" step="1" value="4">
+              <small>Identical pump/screen bays</small>
+            </div>
+            <div class="field">
+              <label for="outageYears">Dewatering Outage Life (yr)</label>
+              <input id="outageYears" type="number" min="1" max="25" step="0.5" value="5">
+              <small>2–5 yr chamber / 10–15 yr subsea</small>
+            </div>
+            <div class="field">
+              <label for="screenArea">Trash Rack &amp; Band/Drum Screen Steel (m²/bay)</label>
+              <input id="screenArea" type="number" min="5" max="5000" step="5" value="240">
+              <small>Stop-log guides, frame &amp; basket</small>
+            </div>
+            <div class="field">
+              <label for="pumpArea">Pump Column &amp; Suction Bellmouth (m²/bay)</label>
+              <input id="pumpArea" type="number" min="0" max="3000" step="5" value="115">
+              <small>Submerged column &amp; diffuser</small>
+            </div>
+            <div class="field">
+              <label for="coatingPct">Mean Coating Breakdown f_m (%)</label>
+              <input id="coatingPct" type="number" min="2" max="100" step="1" value="22">
+              <small>Epoxy abrasion in screen guides</small>
+            </div>
+            <div class="field">
+              <label for="finalCoatingPct">End-of-Life Breakdown f_f (%)</label>
+              <input id="finalCoatingPct" type="number" min="5" max="100" step="1" value="38">
+              <small>Governs final McCoy output check</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>B. Flow Velocity, Chlorination &amp; Galvanic Coupling</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="velocityMs">Mean Flow Velocity v (m/s)</label>
+              <input id="velocityMs" type="number" min="0.1" max="4.5" step="0.1" value="1.6">
+              <small>Boosts O₂ mass-transfer j_bare</small>
+            </div>
+            <div class="field">
+              <label for="chlorination">NaOCl Biofouling Chlorination</label>
+              <select id="chlorination">
+                <option value="1.00">Unchlorinated Raw Seawater (×1.00)</option>
+                <option value="1.20" selected>Intermittent Shock Dosing (×1.20)</option>
+                <option value="1.35">Continuous Residual NaOCl 0.2–0.5 ppm (×1.35)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="nobleArea">Coupled 316SS / Duplex / Bronze Area (m²/bay)</label>
+              <input id="nobleArea" type="number" min="0" max="1000" step="1" value="28">
+              <small>Woven mesh + impeller drain</small>
+            </div>
+            <div class="field">
+              <label for="rebarArea">Concrete Culvert Rebar Tie-In (m²/bay)</label>
+              <input id="rebarArea" type="number" min="0" max="2000" step="10" value="140">
+              <small>Continuously bonded wall rebar (~2.5 mA/m²)</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>C. Seawater Electrolyte, Foundry SKU &amp; Delivery Port</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="rhoOhmCm">Water Resistivity ρ (Ω·cm)</label>
+              <input id="rhoOhmCm" type="number" min="15" max="800" step="1" value="24">
+              <small>Gulf ~19 · Open sea ~25 · Estuary 80–300</small>
+            </div>
+            <div class="field">
+              <label for="tempC">Seawater Temperature (°C)</label>
+              <input id="tempC" type="number" min="4" max="45" step="1" value="26">
+              <small>Derates HYAL capacity &gt; 30 °C</small>
+            </div>
+            <div class="field">
+              <label for="skuSelect">CathPro Foundry Chamber Anode SKU</label>
+              <select id="skuSelect">
+                <option value="AL16-003" selected>AL16-003 — Flush HYAL 17.8 kg gross (32.0 kAh)</option>
+                <option value="CP-AF-21">CP-AF-21 — Heavy Flush HYAL 23.0 kg gross (41.0 kAh)</option>
+                <option value="AL6-015">AL6-015 — Compact Screen HYAL 7.0 kg gross (12.4 kAh)</option>
+                <option value="AL4-012">AL4-012 — Bolt-On Disc HYAL 4.4 kg gross (8.0 kAh)</option>
+                <option value="CP-AS-59">CP-AS-59 — Stand-Off Head HYAL 67.2 kg gross (118.2 kAh)</option>
+                <option value="ZHS-42">ZHS-42 — ASTM B418 Zinc Block 19.72 kg gross (14.51 kAh)</option>
+                <option value="ZN23-001">ZN23-001 — Streamlined Zinc 11.4 kg gross (8.19 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="portSelect">Target Delivery Basis / Port</label>
+              <select id="portSelect">
+                <option value="CIF Jebel Ali / Dammam / Jubail / Ras Laffan">CIF Jebel Ali / Dammam / Jubail</option>
+                <option value="CIF Singapore / Batam / Port Klang / Map Ta Phut">CIF Singapore / Batam / Port Klang</option>
+                <option value="CIF Rotterdam / Antwerp / Felixstowe / Algeciras">CIF Rotterdam / Antwerp / Europe</option>
+                <option value="CIF Santos / Veracruz / Callao / Cartagena">CIF LATAM Port</option>
+                <option value="FOB Qingdao Port, China" selected>FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="resultsHeading">
+        <h2 id="resultsHeading">2. Dual-Criterion Sizing MTO (Faraday Charge vs. McCoy Chamber Output)</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Total Plant Anode Quantity</div>
+            <div class="kpi-val" id="outTotalQty">—</div>
+            <div class="kpi-sub" id="outPerBaySub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross Weight</div>
+            <div class="kpi-val" id="outTotalGross">—</div>
+            <div class="kpi-sub" id="outCratesSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Plant Mean / Final Current</div>
+            <div class="kpi-val" id="outCurrents">—</div>
+            <div class="kpi-sub" id="outChargeSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">McCoy Unit R &amp; Output</div>
+            <div class="kpi-val" id="outMcCoy">—</div>
+            <div class="kpi-sub" id="outVelocityJSub">—</div>
+          </div>
+        </div>
+
+        <div class="formula-strip" id="formulaAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Direct Foundry Quotation (Finished Unit Gross Weight MTO)</h3>
+          <p id="ctaSummaryText"></p>
+          <div class="btn-row">
+            <a id="waQuoteBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Direct Foundry Quote (+86 159 7878 1890)</a>
+            <a id="datasheetBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html" target="_blank" rel="noopener">Official CathPro Datasheet</a>
+            <button type="button" id="csvExportBtn" class="btn btn-outline">Export MTO (.CSV)</button>
+            <a id="emailQuoteBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email sales@cathprocp.com</a>
+          </div>
+        </div>
+
+        <div class="svg-box" role="region" aria-label="Seawater intake forebay cathodic protection schematic">
+          <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg">
+            <rect width="820" height="260" rx="6" fill="#0b192c"/>
+            <rect x="20" y="58" width="780" height="172" fill="#0f2d4a" stroke="#38bdf8" stroke-width="1.2"/>
+            <line x1="20" y1="58" x2="800" y2="58" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="7 4"/>
+            <text x="32" y="42" fill="#bae6fd" font-size="12" font-weight="700" id="svgHeaderTxt">SEAWATER INTAKE FOREBAY CROSS-SECTION</text>
+            <text x="790" y="42" fill="#7dd3fc" font-size="11" text-anchor="end" id="svgFlowTxt">Flow v = 1.6 m/s</text>
+
+            <!-- Concrete Culvert Floor -->
+            <rect x="20" y="230" width="780" height="18" fill="#334155"/>
+            <text x="410" y="243" fill="#cbd5e1" font-size="10" text-anchor="middle">Reinforced Concrete Intake Culvert Slab &amp; Sidewalls (Bonded Rebar Drain Included)</text>
+
+            <!-- Zone 1: Bar Trash Rack -->
+            <line x1="150" y1="52" x2="120" y2="230" stroke="#94a3b8" stroke-width="5"/>
+            <rect x="132" y="128" width="14" height="32" rx="2" fill="#38bdf8" stroke="#fff" stroke-width="1"/>
+            <text x="135" y="82" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">1. Bar Trash Rack</text>
+
+            <!-- Zone 2: Travelling Band / Drum Screen -->
+            <rect x="330" y="48" width="74" height="178" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+            <rect x="338" y="86" width="12" height="28" rx="2" fill="#22c55e" stroke="#fff" stroke-width="1"/>
+            <rect x="384" y="152" width="12" height="28" rx="2" fill="#22c55e" stroke="#fff" stroke-width="1"/>
+            <text x="367" y="32" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">2. Band / Drum Screen</text>
+            <text x="367" y="132" fill="#cbd5e1" font-size="10" text-anchor="middle">316SS / Duplex</text>
+            <text x="367" y="146" fill="#cbd5e1" font-size="10" text-anchor="middle">Mesh Coupled</text>
+
+            <!-- Zone 3: Vertical Turbine Pump Column & Bellmouth -->
+            <rect x="595" y="42" width="46" height="145" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+            <polygon points="595,187 641,187 664,216 572,216" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="583" y="112" width="11" height="26" rx="2" fill="#facc15" stroke="#fff" stroke-width="1"/>
+            <rect x="642" y="112" width="11" height="26" rx="2" fill="#facc15" stroke="#fff" stroke-width="1"/>
+            <text x="618" y="76" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">3. Pump Column</text>
+            <text x="618" y="206" fill="#fff" font-size="10" text-anchor="middle">Bellmouth</text>
+
+            <!-- Ag/AgCl Reference Cell -->
+            <line x1="735" y1="50" x2="735" y2="165" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="735" cy="170" r="7" fill="#f97316" stroke="#fff" stroke-width="1.2"/>
+            <text x="735" y="192" fill="#fed7aa" font-size="10" text-anchor="middle">Ag/AgCl Cell</text>
+            <text x="735" y="204" fill="#fdba74" font-size="9" text-anchor="middle">(Dry-Shipped)</text>
+
+            <!-- Flow Arrows -->
+            <text x="235" y="148" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">→ Seawater →</text>
+            <text x="495" y="148" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle" id="svgMtoTag">AL16-003 Flush Anodes</text>
+          </svg>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="skuTableCaption" class="table-wrapper">
+          <table>
+            <caption id="skuTableCaption">4. Standardized Seawater Intake &amp; Chamber Sacrificial Anodes (Finished Unit Gross Weight Basis)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model SKU</th>
+                <th scope="col">Supply Role &amp; Alloy</th>
+                <th scope="col">Nominal Dimensions</th>
+                <th scope="col">Unit Gross (kg)</th>
+                <th scope="col">Capacity (kAh)</th>
+                <th scope="col">Official Spec</th>
+              </tr>
+            </thead>
+            <tbody id="skuTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Sacrificial Anode Foundry &amp; CP Project Supplier</div>
+      <div>
+        <a href="https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html">Marine &amp; Intake CP</a> ·
+        <a href="https://www.cathprocp.com/aluminum-anode-specifications.html">Aluminum Specs</a> ·
+        <a href="https://www.cathprocp.com/zinc-anode-specifications.html">Zinc Specs</a> ·
+        <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html">Reference Electrodes</a> ·
+        <a href="https://www.cathprocp.com/products.html">Full Product Catalog</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const SKUS = [{"sku": "AL16-003", "name": "Low-Profile Flush Chamber & Screen Bay HYAL Anode", "alloy": "HYAL Al-Zn-In Sacrificial Aluminum", "supply_role": "Manufacturer (Direct Foundry)", "dimensions_mm": "800 × 140 × 65 mm (weld-on steel flat-bar tabs)", "gross_mass_kg": 17.8, "nominal_unit_capacity_kah": 32.0, "exposed_area_m2": 0.235, "driving_v": 0.25, "page_url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "CP-AF-21", "name": "Heavy Flush-Mounted Pump Column & Forebay HYAL Anode", "alloy": "HYAL Al-Zn-In Sacrificial Aluminum", "supply_role": "Manufacturer (Direct Foundry)", "dimensions_mm": "500 × (115+135) × 130 mm (flush structural insert)", "gross_mass_kg": 23.0, "nominal_unit_capacity_kah": 41.0, "exposed_area_m2": 0.245, "driving_v": 0.25, "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html"}, {"sku": "AL6-015", "name": "Compact Travelling Band Screen Frame Weld-On HYAL Anode", "alloy": "HYAL Al-Zn-In Sacrificial Aluminum", "supply_role": "Manufacturer (Direct Foundry)", "dimensions_mm": "500 × 125 × 50 mm (weld-on strap 600 × 40 × 6)", "gross_mass_kg": 7.0, "nominal_unit_capacity_kah": 12.4, "exposed_area_m2": 0.125, "driving_v": 0.25, "page_url": "https://www.cathprocp.com/models/al6-015-weld-on-hull-aluminum-anode.html"}, {"sku": "AL4-012", "name": "Bolt-On Circular Disc Suction Bellmouth & Strainer HYAL Anode", "alloy": "HYAL Al-Zn-In Sacrificial Aluminum", "supply_role": "Manufacturer (Direct Foundry)", "dimensions_mm": "Ø230 × 45 mm (center bolt-on insert)", "gross_mass_kg": 4.4, "nominal_unit_capacity_kah": 8.0, "exposed_area_m2": 0.074, "driving_v": 0.25, "page_url": "https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html"}, {"sku": "CP-AS-59", "name": "Stand-Off Intake Head-Structure & Trash Rack HYAL Anode", "alloy": "HYAL Al-Zn-In Sacrificial Aluminum", "supply_role": "Manufacturer (Direct Foundry)", "dimensions_mm": "900 × (150+170) × 160 mm (stand-off pipe/flat-bar core)", "gross_mass_kg": 67.2, "nominal_unit_capacity_kah": 118.2, "exposed_area_m2": 0.62, "driving_v": 0.25, "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html"}, {"sku": "ZHS-42", "name": "ASTM B418 Type I/II Flush Pump Chamber & Condenser Zinc Anode", "alloy": "ASTM B418 Marine Zinc (High-Strength Bolt Safe)", "supply_role": "Manufacturer (Direct Foundry)", "dimensions_mm": "305 × 152 × 64 mm (dual bolt/weld strap)", "gross_mass_kg": 19.72, "nominal_unit_capacity_kah": 14.51, "exposed_area_m2": 0.105, "driving_v": 0.2, "page_url": "https://www.cathprocp.com/zinc-anode-specifications.html"}, {"sku": "ZN23-001", "name": "Streamlined Stop-Log & Screen Guide ASTM B418 Zinc Anode", "alloy": "ASTM B418 Type I / MIL-DTL-18001L Marine Zinc", "supply_role": "Manufacturer (Direct Foundry)", "dimensions_mm": "Streamlined chamber block (U-bolt / weld strap)", "gross_mass_kg": 11.4, "nominal_unit_capacity_kah": 8.19, "exposed_area_m2": 0.092, "driving_v": 0.2, "page_url": "https://www.cathprocp.com/models/zn23-001-ubolt-ballast-zinc-anode.html"}];
+
+    const PRESETS = {
+      ccgt: { numBays: 4, outageYears: 5, screenArea: 240, pumpArea: 115, coatingPct: 22, finalCoatingPct: 38, velocityMs: 1.6, chlorination: "1.20", nobleArea: 28, rebarArea: 140, rhoOhmCm: 24, tempC: 26, sku: "AL16-003" },
+      swro: { numBays: 6, outageYears: 4, screenArea: 195, pumpArea: 130, coatingPct: 25, finalCoatingPct: 42, velocityMs: 2.4, chlorination: "1.20", nobleArea: 42, rebarArea: 110, rhoOhmCm: 19, tempC: 35, sku: "CP-AF-21" },
+      lng:  { numBays: 3, outageYears: 3, screenArea: 180, pumpArea: 95,  coatingPct: 20, finalCoatingPct: 35, velocityMs: 1.8, chlorination: "1.35", nobleArea: 22, rebarArea: 90,  rhoOhmCm: 25, tempC: 22, sku: "ZHS-42" },
+      head: { numBays: 2, outageYears: 10, screenArea: 420, pumpArea: 160, coatingPct: 18, finalCoatingPct: 34, velocityMs: 1.2, chlorination: "1.00", nobleArea: 18, rebarArea: 260, rhoOhmCm: 26, tempC: 24, sku: "CP-AS-59" }
+    };
+
+    let lastCalc = null;
+
+    function renderTable(activeSku) {
+      const tbody = document.getElementById("skuTableBody");
+      tbody.innerHTML = SKUS.map(s => `
+        <tr class="${s.sku === activeSku ? 'active-row' : ''}">
+          <th scope="row">${s.sku}</th>
+          <td><strong>${s.supply_role}</strong><br><span style="color:#475569;font-size:0.79rem">${s.alloy}</span></td>
+          <td>${s.dimensions_mm}</td>
+          <td><strong>${s.gross_mass_kg.toFixed(2)} kg</strong></td>
+          <td>${s.nominal_unit_capacity_kah.toFixed(2)} kAh</td>
+          <td><a href="${s.page_url}" target="_blank" rel="noopener">View Spec</a></td>
+        </tr>
+      `).join("");
+    }
+
+    function calculate() {
+      const N = Math.max(1, Number(document.getElementById("numBays").value) || 1);
+      const yr = Math.max(0.5, Number(document.getElementById("outageYears").value) || 5);
+      const aScreen = Math.max(0, Number(document.getElementById("screenArea").value) || 0);
+      const aPump = Math.max(0, Number(document.getElementById("pumpArea").value) || 0);
+      const fm = Math.min(1, Math.max(0.01, (Number(document.getElementById("coatingPct").value) || 20) / 100));
+      const ff = Math.min(1, Math.max(fm, (Number(document.getElementById("finalCoatingPct").value) || 35) / 100));
+      const v = Math.max(0.1, Number(document.getElementById("velocityMs").value) || 1.0);
+      const clFactor = Number(document.getElementById("chlorination").value) || 1.0;
+      const aNoble = Math.max(0, Number(document.getElementById("nobleArea").value) || 0);
+      const aRebar = Math.max(0, Number(document.getElementById("rebarArea").value) || 0);
+      const rho = Math.max(10, Number(document.getElementById("rhoOhmCm").value) || 25);
+      const tempC = Number(document.getElementById("tempC").value) || 25;
+      const skuCode = document.getElementById("skuSelect").value;
+      const port = document.getElementById("portSelect").value;
+
+      const model = SKUS.find(s => s.sku === skuCode) || SKUS[0];
+
+      // Turbulent seawater bare-steel current density j_bare (mA/m2): 100 + 68 * v^0.8 * chlorination
+      const jBareMean = (95 + 65 * Math.pow(v, 0.82)) * clFactor;
+      const jBareFinal = jBareMean * 1.18;
+      const jNoble = 140 * Math.pow(v, 0.5) * clFactor; // galvanic coupling to 316SS/Duplex/Bronze
+      const jRebar = 2.5; // mA/m2 bonded concrete rebar drain
+
+      const aCarbonBay = aScreen + aPump;
+      const iMeanBay = (aCarbonBay * fm * jBareMean + aNoble * jNoble + aRebar * jRebar) / 1000.0;
+      const iFinalBay = (aCarbonBay * ff * jBareFinal + aNoble * jNoble * 1.15 + aRebar * jRebar) / 1000.0;
+
+      // Thermal capacity derating for HYAL above 30 C per DNV-RP-B401
+      const isAl = model.alloy.includes("HYAL");
+      const tempDerate = (isAl && tempC > 30) ? Math.max(0.55, (2000 - 27 * (tempC - 30)) / 2000) : 1.0;
+      const uFactor = 0.85; // flush/chamber utilization factor
+      const effUnitKah = model.nominal_unit_capacity_kah * tempDerate * uFactor;
+
+      const qBayKah = iMeanBay * yr * 8.766;
+      const nFaradayBay = Math.ceil(qBayKah / effUnitKah);
+
+      // McCoy flush resistance R = 0.315 * (rho/100) / sqrt(A_exposed * 0.60 end-of-life area)
+      const rhoM = rho / 100.0;
+      const rInit = (0.315 * rhoM) / Math.sqrt(model.exposed_area_m2);
+      const rFinal = (0.315 * rhoM) / Math.sqrt(model.exposed_area_m2 * 0.58);
+      const iUnitFinal = model.driving_v / rFinal;
+      const nMcCoyBay = Math.ceil(iFinalBay / iUnitFinal);
+
+      const nGovBay = Math.max(2, nFaradayBay, nMcCoyBay);
+      const totalQty = nGovBay * N;
+      const totalGrossKg = totalQty * model.gross_mass_kg;
+      const crates = Math.max(1, Math.ceil(totalGrossKg / 1500.0));
+      const govLabel = nMcCoyBay > nFaradayBay ? `End-of-Life McCoy Output (${nMcCoyBay} > ${nFaradayBay} Faraday/bay)` : `Faraday Charge Capacity (${nFaradayBay} >= ${nMcCoyBay} McCoy/bay)`;
+
+      document.getElementById("outTotalQty").textContent = `${totalQty.toLocaleString()} pcs`;
+      document.getElementById("outPerBaySub").textContent = `${nGovBay} pcs/bay × ${N} bays · ${govLabel}`;
+      document.getElementById("outTotalGross").textContent = `${totalGrossKg.toLocaleString(undefined, {maximumFractionDigits: 1})} kg`;
+      document.getElementById("outCratesSub").textContent = `Unit: ${model.gross_mass_kg.toFixed(2)} kg gross · ${crates} plywood crate${crates > 1 ? 's' : ''} (<=1,500 kg)`;
+      document.getElementById("outCurrents").textContent = `${(iMeanBay * N).toFixed(1)} / ${(iFinalBay * N).toFixed(1)} A`;
+      document.getElementById("outChargeSub").textContent = `${(qBayKah * N).toFixed(1)} kAh over ${yr} yr (${iMeanBay.toFixed(2)} A/bay mean)`;
+      document.getElementById("outMcCoy").textContent = `${rFinal.toFixed(3)} Ω EoL`;
+      document.getElementById("outVelocityJSub").textContent = `${iUnitFinal.toFixed(2)} A/pc EoL · j_bare = ${jBareMean.toFixed(0)} mA/m²`;
+
+      document.getElementById("formulaAudit").innerHTML =
+        `<strong>Engineering Verification (BS EN 12496 / DNV-RP-B401):</strong> Wetted carbon steel = <strong>${aCarbonBay} m²/bay</strong> (` +
+        `velocity <strong>${v.toFixed(1)} m/s</strong>, chlorination <strong>×${clFactor.toFixed(2)}</strong> &rarr; bare steel <strong>${jBareMean.toFixed(0)} mA/m²</strong>) + ` +
+        `coupled noble mesh/impeller <strong>${aNoble} m²/bay</strong> + culvert rebar <strong>${aRebar} m²/bay</strong>. ` +
+        `Effective unit capacity = <strong>${effUnitKah.toFixed(2)} kAh/pc</strong> (u = 0.85, T = ${tempC} °C). ` +
+        `Recommended monitoring add-on: <strong>${N} × Dry-Shipped Seawater Ag/AgCl Reference Cells</strong> (Supplier Project Package).`;
+
+      document.getElementById("svgHeaderTxt").textContent = `SEAWATER INTAKE FOREBAY (${N} BAYS × ${nGovBay} PCS ${model.sku})`;
+      document.getElementById("svgFlowTxt").textContent = `v = ${v.toFixed(1)} m/s · ρ = ${rho} Ω·cm · T = ${tempC} °C`;
+      document.getElementById("svgMtoTag").textContent = `${model.sku} × ${totalQty} pcs (${totalGrossKg.toFixed(0)} kg gross)`;
+
+      const summary = `Selected MTO: ${model.sku} (${model.name}) × ${totalQty} pcs (${nGovBay} pcs/bay × ${N} bays) · Total Shipment Gross Weight: ${totalGrossKg.toFixed(1)} kg in ${crates} fumigation-free plywood crate(s) (<= 1,500 kg gross/crate) · Basis: ${port}.`;
+      document.getElementById("ctaSummaryText").textContent = summary;
+
+      const waMsg =
+        `Hello CathPro Foundry Desk, please quote our Seawater Intake & Pump Chamber CP MTO:\n` +
+        `- Intake Facility: ${N} bays (${aCarbonBay} m2 carbon steel/bay + ${aNoble} m2 noble mesh/impeller, v=${v.toFixed(1)} m/s, rho=${rho} ohm-cm, ${yr}-yr outage life)\n` +
+        `- Selected Anode SKU: ${model.sku} (${model.dimensions_mm}, ${model.gross_mass_kg.toFixed(2)} kg unit gross)\n` +
+        `- Governing Quantity: ${totalQty} pcs (${nGovBay} pcs/bay)\n` +
+        `- Total Shipment Gross Weight: ${totalGrossKg.toFixed(1)} kg (${crates} fumigation-free plywood crates <= 1,500 kg)\n` +
+        `- Optional Monitoring (Supplier): ${N} pcs Dry-Shipped Seawater Ag/AgCl Reference Cells\n` +
+        `- Delivery Terms: ${port}`;
+      const waHref = `https://wa.me/8615978781890?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById("waQuoteBtn").href = waHref;
+      document.getElementById("waTopBtn").href = waHref;
+      document.getElementById("datasheetBtn").href = model.page_url;
+      document.getElementById("emailQuoteBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Seawater Intake CP MTO RFQ - ' + model.sku + ' x ' + totalQty + ' pcs')}&body=${encodeURIComponent(waMsg)}`;
+
+      renderTable(model.sku);
+      lastCalc = { N, yr, aCarbonBay, aNoble, aRebar, v, rho, tempC, model, nGovBay, totalQty, totalGrossKg, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("numBays").value = p.numBays;
+        document.getElementById("outageYears").value = p.outageYears;
+        document.getElementById("screenArea").value = p.screenArea;
+        document.getElementById("pumpArea").value = p.pumpArea;
+        document.getElementById("coatingPct").value = p.coatingPct;
+        document.getElementById("finalCoatingPct").value = p.finalCoatingPct;
+        document.getElementById("velocityMs").value = p.velocityMs;
+        document.getElementById("chlorination").value = p.chlorination;
+        document.getElementById("nobleArea").value = p.nobleArea;
+        document.getElementById("rebarArea").value = p.rebarArea;
+        document.getElementById("rhoOhmCm").value = p.rhoOhmCm;
+        document.getElementById("tempC").value = p.tempC;
+        document.getElementById("skuSelect").value = p.sku;
+        calculate();
+      });
+    });
+
+    document.getElementById("calcForm").addEventListener("input", calculate);
+    document.getElementById("calcForm").addEventListener("change", calculate);
+
+    document.getElementById("csvExportBtn").addEventListener("click", () => {
+      if (!lastCalc) return;
+      const c = lastCalc;
+      const csv = [
+        "Item,SKU,Supply_Role,Unit_Assembly_Gross_kg,Qty_Per_Bay,Bays,Total_Qty,Total_Gross_Weight_kg,Packing_Basis,Delivery_Basis",
+        `"${c.model.name}",${c.model.sku},"${c.model.supply_role}",${c.model.gross_mass_kg},${c.nGovBay},${c.N},${c.totalQty},${c.totalGrossKg.toFixed(1)},"${c.crates} Fumigation-free plywood crates (<=1500 kg)","${c.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Seawater_Intake_CP_MTO_${c.model.sku}.csv`;
+      a.click();
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
